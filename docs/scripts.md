@@ -28,9 +28,9 @@ Helper scripts live in [`.local/bin`](https://github.com/rizukirr/hyprsimple/tre
 | `hyprsimple-theme-picker.sh` | List one row per theme, with its wallpaper and colour swatches, for the bar's theme picker |
 | `hyprsimple-wallpaper-picker.sh` | List one row per wallpaper in the current theme, newest first, for the bar's wallpaper picker |
 | `hyprsimple-thumbnails.sh` | Swap the image in each of those rows for a small cached thumbnail, which is what the pickers show |
-| `live-wallpaper-toggle.sh` | Turn live wallpaper on or off (cycling backgrounds or a static one), behind the switch in the wallpaper picker |
-| `monitor-mirror-toggle.sh` | Toggle between extending to and mirroring on an external monitor |
-| `virtual-mirror-toggle.sh` | Mirror a monitor into a window (via wl-mirror) for screen sharing |
+| `toggle-live-wallpaper.sh` | Turn live wallpaper on or off (cycling backgrounds or a static one), behind the switch in the wallpaper picker |
+| `toggle-monitor-mirror.sh` | Toggle between extending to and mirroring on an external monitor |
+| `toggle-virtual-mirror.sh` | Mirror a monitor into a window (via wl-mirror) for screen sharing |
 
 ## Screenshot and recording
 
@@ -48,8 +48,7 @@ Helper scripts live in [`.local/bin`](https://github.com/rizukirr/hyprsimple/tre
 | `hyprsimple-audio-autoswitch.sh` | Move the sound to a bluetooth device when one connects, run as a user service |
 | `wifi.sh` | List and connect to WiFi networks, asking for the password when one is needed |
 | `hyprsimple-network-setup.sh` | Make NetworkManager run the network, which the bar's network panel needs. A machine on iwd is moved over with its saved networks, and moved back if the network does not return. One already on NetworkManager is left alone |
-| `wifi-powersave.sh` | Toggle WiFi power saving (`on` / `off`) |
-| `hotspot.sh` | Create a WiFi hotspot with internet sharing |
+| `toggle-wifi-powersave.sh` | Toggle WiFi power saving (`on` / `off`) |
 | `setup-dns.sh` | Configure the DNS provider (Cloudflare / Google / DHCP) |
 
 ## System and power
@@ -57,9 +56,10 @@ Helper scripts live in [`.local/bin`](https://github.com/rizukirr/hyprsimple/tre
 | Script | Description |
 |--------|-------------|
 | `battery-monitor.sh` | At a low battery, warns, dims the screen and switches to power saver. On the charger, puts both back and says so |
-| `bluetooth-toggle.sh` | Toggle Bluetooth adapter power |
-| `toggle_cpu_mode.sh` | Switch CPU governor between performance and powersave |
-| `hyprsimple-hw-intel-laptop.sh` | Exit 0 on an Intel laptop new enough for thermald (used as a condition) |
+| `toggle-battery-limit.sh` | Stop charging at the firmware limit, often 80% (`on`), charge to 100% (`off`), or charge to 100% just this once (`once`). `status` prints the current mode |
+| `toggle-bluetooth.sh` | Toggle Bluetooth adapter power |
+| `toggle-cpu-mode.sh` | Switch CPU governor between performance and powersave |
+| `hw-intel-laptop.sh` | Exit 0 on an Intel laptop new enough for thermald (used as a condition) |
 | `toggle-idle.sh` | Toggle hypridle (lock on idle) on or off |
 | `hypr-logout.sh` | Close all windows and stop the Hyprland session |
 
@@ -75,7 +75,7 @@ Helper scripts live in [`.local/bin`](https://github.com/rizukirr/hyprsimple/tre
 | Script | Description |
 |--------|-------------|
 | `search.sh` | Fuzzy file finder (ripgrep + fzf) that opens the result in nvim |
-| `search_by_keyword.sh` | Fuzzy content search (ripgrep + fzf) that opens the match in nvim |
+| `search-by-keyword.sh` | Fuzzy content search (ripgrep + fzf) that opens the match in nvim |
 | `show-keybindings.sh` | Open the bar's keybindings panel, a searchable list of every Hyprland keybinding. `--list` prints them instead |
 
 ## hyprsimple management
@@ -85,6 +85,7 @@ Helper scripts live in [`.local/bin`](https://github.com/rizukirr/hyprsimple/tre
 | `hyprsimple-update.sh` | Pull hyprsimple, refresh scripts and packages, run pending migrations. `--stable` or `<branch>` switches channel |
 | `hyprsimple-plugin` | Install, enable, disable, update, list or remove trusted external plugins |
 | `hyprsimple-migrate.sh` | Run any migrations that have not run on this machine yet |
+| `hyprsimple-hook.sh` | Run your own scripts from `~/.config/hyprsimple/hooks` when hyprsimple sets a theme or wallpaper, or finishes an update |
 | `hyprsimple-refresh-config.sh` | Reset one `~/.config` file to the shipped default, with a backup and a diff |
 | `hyprsimple-restart-bar.sh` | Start or restart the bar. `--if-running` restarts a running bar and does nothing otherwise, `--toggle` hides or shows a running bar and starts a stopped one |
 | `hyprsimple-debug.sh` | Collect system diagnostics into one file to view, save, or upload |
@@ -120,5 +121,5 @@ These are sourced by other files rather than run directly.
 | `hyprsimple-aur-helper.sh` | Reports which AUR helper is installed, so the installer, the updater and the plugin manager all use the one you already have |
 | `hyprsimple-require.sh` | Loads the helpers a script needs, and stops it rather than letting it run with them missing |
 | `hyprsimple-theme-deliver.sh` | Puts a theme's generated files where each program reads them, shared by the theme switcher and the updater |
-| `hyprsimple-hw-battery.sh` | Exits 0 when this machine has a battery, which is how hyprsimple decides it is a laptop |
-| `hyprsimple-hw-nvidia.sh` | Exits 0 when this machine has an NVIDIA GPU |
+| `hw-battery.sh` | Exits 0 when this machine has a battery, which is how hyprsimple decides it is a laptop |
+| `hw-nvidia.sh` | Exits 0 when this machine has an NVIDIA GPU |
