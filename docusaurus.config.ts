@@ -14,7 +14,7 @@ const themeBootstrap = ({ baseUrl }: LoadContext): Plugin => ({
     return {
       headTags: [
         { tagName: 'script', innerHTML: script },
-        { tagName: 'link', attributes: { rel: 'apple-touch-icon', href: `${baseUrl}img/mascot/icon-180.png` } },
+        { tagName: 'link', attributes: { rel: 'apple-touch-icon', href: `${baseUrl}img/logo/icon-180.png` } },
         { tagName: 'link', attributes: { rel: 'preconnect', href: 'https://fonts.googleapis.com' } },
         { tagName: 'link', attributes: { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: 'anonymous' } },
         {
@@ -32,7 +32,7 @@ const themeBootstrap = ({ baseUrl }: LoadContext): Plugin => ({
 const config: Config = {
   title: 'hyprsimple',
   tagline: `Minimalist Hyprland dotfiles for Arch Linux, with ${themeData.countWords} themes every app follows.`,
-  favicon: 'img/mascot/favicon.ico',
+  favicon: 'img/logo/favicon.svg',
   url: 'https://rizukirr.github.io',
   // GitHub Pages serves this repository under its own name.
   baseUrl: '/hyprsimple-web/',
