@@ -60,12 +60,12 @@
 - Create: `src/pages/brand.tsx`
 - Modify: `src/css/custom.css:450-530`
 
-- [ ] Step 1: Create `src/pages/brand.tsx` using `Layout`, `Logo`, and `useBaseUrl` with five sections matching `src/pages/index.tsx`'s section rhythm:
+- [x] Step 1: Create `src/pages/brand.tsx` using `Layout`, `Logo`, and `useBaseUrl` with five sections matching `src/pages/index.tsx`'s section rhythm:
   - Header (`Brand identity` + concise lead)
   - Logo marks and lockups on dark (`#0B0F19`) and light (`#F5F7FC`) preview stages, with direct SVG download links for all 7 assets under `/img/logo/`
   - Color palettes (Dark palette from `colors.toml` and Light palette for docs) rendered as swatch grids with hex and role
   - Typography specimens (`Familjen Grotesk` / `IBM Plex Sans` / `JetBrains Mono`)
   - Mascot pairing card showing `/img/logo/hypri-dark.png` on `#0B0F19` and `/img/logo/hypri-light.png` on `#F5F7FC` with polarity guidelines
-- [ ] Step 2: Add responsive `.hs-brand-*` styles at the end of `src/css/custom.css` using existing CSS variables and breakpoints.
-- [ ] Step 3: Run `HYPRSIMPLE_PATH=/home/rizukirr/Projects/hyprsimple npm run typecheck && HYPRSIMPLE_PATH=/home/rizukirr/Projects/hyprsimple npm run build && HYPRSIMPLE_PATH=/home/rizukirr/Projects/hyprsimple npm run check`.
-- [ ] Step 4: Commit `src/pages/brand.tsx` and `src/css/custom.css` with message `pages: add /brand identity and asset download page`.
+- [x] Step 2: Add responsive `.hs-brand-*` styles at the end of `src/css/custom.css` using existing CSS variables and breakpoints.
+- [x] Step 3: Run `HYPRSIMPLE_PATH=/home/rizukirr/Projects/hyprsimple npm run typecheck && HYPRSIMPLE_PATH=/home/rizukirr/Projects/hyprsimple npm run build && HYPRSIMPLE_PATH=/home/rizukirr/Projects/hyprsimple npm run check`.
+- [x] Step 4: Commit `src/pages/brand.tsx` and `src/css/custom.css` with message `pages: add /brand identity and asset download page`.
