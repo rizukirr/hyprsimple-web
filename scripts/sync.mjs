@@ -180,6 +180,56 @@ async function syncMascot() {
   return jobs.length;
 }
 
+// ---------------------------------------------------------------- logo
+
+const LOGO = join(SITE, 'branding/logo');
+const LOGO_OUT = join(SITE, 'static/img/logo');
+
+const FAVICON_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <style>
+    .stem { fill: #0B0F19; }
+    .accent { fill: #0284C7; }
+    .sub { fill: #6D28D9; }
+    @media (prefers-color-scheme: dark) {
+      .stem { fill: #D8D9F7; }
+      .accent { fill: #38BDF8; }
+      .sub { fill: #B49CF5; }
+    }
+  </style>
+  <rect x="10" y="10" width="13" height="44" rx="4" class="stem"/>
+  <rect x="27" y="27" width="10" height="10" rx="3" class="accent"/>
+  <rect x="41" y="10" width="13" height="20" rx="4" class="accent"/>
+  <rect x="41" y="34" width="13" height="20" rx="4" class="sub"/>
+</svg>
+`;
+
+const ICON_180_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180" fill="none">
+  <rect width="180" height="180" rx="36" fill="#0B0F19"/>
+  <g transform="translate(18 18) scale(2.25)">
+    <rect x="10" y="10" width="13" height="44" rx="4" fill="#D8D9F7"/>
+    <rect x="27" y="27" width="10" height="10" rx="3" fill="#38BDF8"/>
+    <rect x="41" y="10" width="13" height="20" rx="4" fill="#38BDF8"/>
+    <rect x="41" y="34" width="13" height="20" rx="4" fill="#B49CF5"/>
+  </g>
+</svg>`;
+
+async function syncLogo() {
+  await mkdir(LOGO_OUT, { recursive: true });
+  const svgs = (await readdir(LOGO)).filter((f) => f.endsWith('.svg')).sort();
+  const copies = [
+    ...svgs.map((f) => [join(LOGO, f), join(LOGO_OUT, f)]),
+    ...['hypri-dark.png', 'hypri-light.png'].map((f) => [join(MASCOT, f), join(LOGO_OUT, f)]),
+  ];
+  for (const [i, o] of copies) {
+    if (!(await exists(o)) || (await stat(i)).mtimeMs > (await stat(o)).mtimeMs) {
+      await writeFile(o, await readFile(i));
+    }
+  }
+  await writeFile(join(LOGO_OUT, 'favicon.svg'), FAVICON_SVG);
+  await sharp(Buffer.from(ICON_180_SVG)).png().toFile(join(LOGO_OUT, 'icon-180.png'));
+  return copies.length + 2;
+}
+
 // ---------------------------------------------------------------- main
 
 if (!(await exists(THEMES))) {
@@ -191,6 +241,7 @@ const keySection = await readFile(join(SITE, 'docs/keybindings.md'), 'utf8');
 const themes = await syncThemes();
 const keys = parseKeys(keySection);
 const mascot = await syncMascot();
+const logo = await syncLogo();
 const template = await readFile(join(THEMES, 'templates/ghostty.conf.tpl'), 'utf8');
 const scripts = (await readdir(join(ROOT, '.local/bin'))).filter((f) => !f.startsWith('.')).length;
 const version = (await readFile(join(ROOT, 'version'), 'utf8')).trim();
@@ -211,4 +262,4 @@ const words = (n) => {
 await writeFile(join(SITE, 'src/data/themes.json'), JSON.stringify({ defaultTheme, count: themes.length, countWords: words(themes.length), themes }, null, 1));
 await writeFile(join(SITE, 'src/data/keys.json'), JSON.stringify(keys, null, 1));
 await writeFile(join(SITE, 'src/data/repo.json'), JSON.stringify({ version, scripts, ghosttyTemplate: template }, null, 1));
-console.log(`sync: ${ROOT}, ${themes.length} themes, ${keys.reduce((n, g) => n + g.bindings.length, 0)} bindings, ${scripts} scripts, ${mascot} mascot images, v${version}`);
+console.log(`sync: ${ROOT}, ${themes.length} themes, ${keys.reduce((n, g) => n + g.bindings.length, 0)} bindings, ${scripts} scripts, ${mascot} mascot images, ${logo} logo assets, v${version}`);
