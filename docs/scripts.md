@@ -29,7 +29,7 @@ Helper scripts live in [`.local/bin`](https://github.com/rizukirr/hyprsimple/tre
 | `hyprsimple-wallpaper-picker.sh` | List one row per wallpaper in the current theme, newest first, for the bar's wallpaper picker |
 | `hyprsimple-thumbnails.sh` | Swap the image in each of those rows for a small cached thumbnail, which is what the pickers show |
 | `toggle-live-wallpaper.sh` | Turn live wallpaper on or off (cycling backgrounds or a static one), behind the switch in the wallpaper picker |
-| `toggle-monitor-mirror.sh` | Toggle between extending to and mirroring on an external monitor |
+| `toggle-monitor-mirror.sh` | Toggle between extending to and mirroring on an external monitor. `lid`, behind the laptop lid, turns the laptop screen off while the lid is closed and an external display is on |
 | `toggle-virtual-mirror.sh` | Mirror a monitor into a window (via wl-mirror) for screen sharing |
 
 ## Screenshot and recording
@@ -49,13 +49,15 @@ Helper scripts live in [`.local/bin`](https://github.com/rizukirr/hyprsimple/tre
 | `wifi.sh` | List and connect to WiFi networks, asking for the password when one is needed |
 | `hyprsimple-network-setup.sh` | Make NetworkManager run the network, which the bar's network panel needs. A machine on iwd is moved over with its saved networks, and moved back if the network does not return. One already on NetworkManager is left alone |
 | `toggle-wifi-powersave.sh` | Toggle WiFi power saving (`on` / `off`) |
+| `hyprsimple-wifi-country.sh` | Set the WiFi country from the timezone, where none is set. The installer and an update run it, and it applies from the next boot |
 | `setup-dns.sh` | Configure the DNS provider (Cloudflare / Google / DHCP) |
 
 ## System and power
 
 | Script | Description |
 |--------|-------------|
-| `battery-monitor.sh` | At a low battery, warns, dims the screen and switches to power saver. On the charger, puts both back and says so |
+| `battery-monitor.sh` | At a low battery, warns, dims the screen and switches to power saver. On the charger, puts both back and says so. With two batteries, the combined charge counts |
+| `power-key.sh` | Keeps the power key from shutting down at once, so it can open the power menu. `hold` takes the key for the session, `held` succeeds while hyprsimple has it |
 | `toggle-battery-limit.sh` | Stop charging at the firmware limit, often 80% (`on`), charge to 100% (`off`), or charge to 100% just this once (`once`). `status` prints the current mode |
 | `toggle-bluetooth.sh` | Toggle Bluetooth adapter power |
 | `toggle-cpu-mode.sh` | Switch CPU governor between performance and powersave |

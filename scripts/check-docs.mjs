@@ -44,8 +44,9 @@ let lua = '';
 for (const f of luaFiles) if (await exists(f)) lua += (await readFile(f, 'utf8')).replace(/^[ \t]*--.*$/gm, '') + '\n';
 // Flattened before matching, because several binds put the key on the line after hl.bind(.
 const flat = lua.replace(/\n/g, ' ');
+// A switch such as the laptop lid is not a key, so it has no row and is checked on its own.
 // workspaces.lua builds its keys in a loop, so a literal match sees only the prefix "SUPER + ". Those are dropped and the loop is checked on its own.
-const bound = sorted([...flat.matchAll(/hl\.bind\(\s*"([^"]*)"/g)].map((m) => m[1])).filter((k) => k && !/\+ $/.test(k));
+const bound = sorted([...flat.matchAll(/hl\.bind\(\s*"([^"]*)"/g)].map((m) => m[1])).filter((k) => k && !/\+ $/.test(k) && !k.startsWith('switch:'));
 
 if (bound.length < 40) fail(`found only ${bound.length} bindings, so the extractor is not reading the files`);
 else pass(`read ${bound.length} bindings from the config`);
@@ -77,6 +78,7 @@ const EXPAND = {
   'Next / Prev': ['XF86AudioNext', 'XF86AudioPrev'],
   'Brightness Up / Down': ['XF86MonBrightnessUp', 'XF86MonBrightnessDown'],
   'Kbd Brightness Up / Down': ['XF86KbdBrightnessUp', 'XF86KbdBrightnessDown'],
+  'Power Key': ['XF86PowerOff'],
 };
 const expanded = sorted(documented.flatMap((k) => EXPAND[k] ?? [k]));
 if (expanded.length > documented.length) pass(`the shorthand rows expand to ${expanded.length} keys`);
@@ -84,6 +86,8 @@ else fail(`expansion produced ${expanded.length} keys from ${documented.length} 
 
 check('every key hyprsimple binds is in the docs', bound.filter((k) => !expanded.includes(k)).join(' '), '');
 check('and every key the docs document is bound', expanded.filter((k) => !bound.includes(k)).join(' '), '');
+
+check('the lid switch is bound and described', flat.includes('"switch:Lid Switch"') && keysPage.includes('Closing the laptop lid'), true);
 
 const ws = (await readFile(join(ROOT, 'default/hypr/bindings/workspaces.lua'), 'utf8')).replace(/\n/g, ' ');
 check('workspaces are bound in a loop over all ten', count(ws, 'for ws = 1, 10 do'), 1);

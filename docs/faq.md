@@ -173,6 +173,89 @@ The report includes your hostname and package list. Review it before uploading. 
 
 :::
 
+## How do I change the keyboard layout?
+
+hyprsimple takes the layout and variant from `XKBLAYOUT` and `XKBVARIANT` in `/etc/vconsole.conf`, and uses `us` when the file names none. A file with only `KEYMAP`, which sets the text console, counts as none. To write the setting for German, for example, and apply it:
+
+```bash
+sudo localectl set-x11-keymap de
+hyprctl reload
+```
+
+A layout set in `~/.config/hypr/input.lua` wins over the file:
+
+```lua
+hl.config({ input = { kb_layout = "de", kb_variant = "nodeadkeys" } })
+```
+
+Shortcuts such as `SUPER + Q` need a first layout that types Latin letters. If yours does not, as with `ru`, hyprsimple puts a Latin layout from the file first, or `us` when there is none. With two or more layouts, pressing both Alt keys switches between them, unless `XKBOPTIONS` in the file names another switch key.
+
+## Everything is too big, or too small
+
+A new install lets Hyprland pick the scale of each monitor, 1, 1.5 or 2, from its size and resolution. A 14 or 15.6 inch 1080p laptop gets 1.5. To turn scaling off, set this in `~/.config/hypr/monitors.lua` in place of the line with `scale = "auto"`:
+
+```lua
+hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1 })
+```
+
+An update never changes your `monitors.lua`, so an older install keeps the scale it has. Set `scale = "auto"` there to let Hyprland choose.
+
+## The power key does nothing, or still shuts down
+
+The power key opens the power menu while you are logged in. On the lock screen it does nothing, and at the login screen it shuts down.
+
+hyprsimple leaves the key alone on a machine where `HandlePowerKey` or `HandlePowerKeyLongPress` is set in `/etc/systemd/logind.conf` or one of its drop-ins, and where another program already handles the key. To choose what the key does yourself, set `HandlePowerKey` there.
+
+If you bind `XF86PowerOff` in your own Hyprland files, remove the shipped bind first, or the key does both:
+
+```lua
+hl.unbind("XF86PowerOff")
+```
+
+## The laptop screen stays on when I close the lid
+
+It only turns off while an external display is on, because otherwise it is the only screen left. It also needs a built-in display named `eDP` and a lid the kernel reports. Both of these should print something:
+
+```bash
+hyprctl monitors all | grep eDP
+cat /proc/acpi/button/lid/*/state
+```
+
+Changing the theme with the lid closed turns the laptop screen on for a moment.
+
+## An app asks for a keyring password
+
+Apps save their passwords in a keyring. hyprsimple installs `gnome-keyring` where nothing else does that job, and leaves KWallet or KeePassXC in place. The first app that saves a password may ask you to choose one for the keyring.
+
+If you are asked for it again after every login, your login screen does not unlock the keyring. The [Arch Wiki](https://wiki.archlinux.org/title/GNOME/Keyring#PAM_step) shows the lines that do that.
+
+## My NVIDIA card got no driver
+
+Before 0.6.0 the installer recognised cards by name and missed some, such as the T600, the RTX 500 Ada and the GTX 750. It now goes by the device ID, so a new install finds them. An update does not install a driver, so on an older install add it by hand. First see whether one is there:
+
+```bash
+pacman -Qq NVIDIA-MODULE
+```
+
+If that names a package, you have a driver. If not, read the card's ID, the four digits after `10de:`, and the name of your kernel package:
+
+```bash
+lspci -nn -d 10de: | grep -E '\[03'
+cat /usr/lib/modules/$(uname -r)/pkgbase
+```
+
+An ID from `1e00` up is Turing or newer. An ID from `1340` up to `1dff` is Maxwell, Pascal or Volta, and its driver comes from the AUR. Use your kernel's name in place of `linux` in `linux-headers`:
+
+```bash
+# 1e00 and up
+sudo pacman -S linux-headers nvidia-open-dkms nvidia-utils libva-nvidia-driver nvidia-prime
+
+# 1340 to 1dff
+paru -S linux-headers nvidia-580xx-dkms nvidia-580xx-utils nvidia-prime   # or yay -S
+```
+
+Reboot when it finishes. An older card than that needs the [Arch Wiki](https://wiki.archlinux.org/title/NVIDIA).
+
 ## Does the NVIDIA GPU drain my battery? (hybrid laptops)
 
 On a laptop with an integrated GPU and an NVIDIA one, the desktop runs on the integrated GPU and the NVIDIA card sleeps whenever nothing is using it. The installer turns that on with one udev rule, `/etc/udev/rules.d/71-hyprsimple-nvidia-pm.rules`, unless your distribution already ships one: CachyOS does, in `cachyos-settings`, and the installer leaves it alone.
@@ -338,6 +421,7 @@ System changes stay because the state before them was never recorded. These are 
 - `/etc/resolv.conf` is a link to `/run/systemd/resolve/stub-resolv.conf`. Keep it while `systemd-resolved` runs, because removing it breaks DNS.
 - The installer may have moved your network from iwd to NetworkManager. Keep this unless you have another way online ready, because undoing it can drop your connection.
 - On NVIDIA machines, a `71-hyprsimple-nvidia-pm.rules` file sits in `/etc/udev/rules.d` or `/usr/lib/udev/rules.d`.
+- The WiFi country is the uncommented line in `/etc/conf.d/wireless-regdom`. Comment it out to unset it.
 
 The script also leaves `pipewire` and `hyprpolkitagent` enabled, older `*.backup.<number>` copies, scripts from older versions in `~/.local/bin`, `~/.cache` and theme settings in GTK and `gsettings`.
 

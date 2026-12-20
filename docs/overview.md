@@ -22,11 +22,14 @@ Muslimtify is installed by default as an [external plugin](https://github.com/mu
 - Pick themes and wallpapers visually, from a carousel of previews in a panel of the bar, with each theme's colour swatches, filterable by typing.
 - Every theme has its own wallpapers, with a picker and a cycle switch.
 - The installer detects your hardware: NVIDIA, hybrid GPU power saving, Vulkan, Intel iGPU, WiFi and battery.
+- The keyboard layout comes from your system setting, the WiFi country from your timezone, and on a new install each monitor gets a scale that fits its size and resolution.
 - The session is Wayland-native through uwsm, with no X11 dependencies.
 - An optional "Hyprsimple" entry on the login screen, so hyprsimple can sit beside another Hyprland setup on the same machine.
 - The Hyprland config is split into focused files.
 - GTK and Qt follow the theme, including light or dark mode.
-- On a laptop, a low battery dims the screen and switches to power saver, and the charger puts both back.
+- On a laptop, a low battery dims the screen and switches to power saver, and the charger puts both back. With two batteries, the combined charge counts.
+- Closing the lid with an external display on turns the laptop screen off, and opening it turns the screen back on.
+- The power key opens the power menu instead of shutting down at once.
 - The system panel switches the power mode between power saver, balanced and performance through power-profiles-daemon.
 - Screen recording with the microphone, system audio, or no sound.
 - Screenshots of a monitor, a window, a region, or straight to the clipboard.

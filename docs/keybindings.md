@@ -75,11 +75,14 @@ Recording uses `wl-screenrec` where it can and `wf-recorder` otherwise, and NVID
 | `Brightness Up / Down` | Adjust screen brightness |
 | `Kbd Brightness Up / Down` | Adjust keyboard backlight |
 
+These keys work on the lock screen too. Holding a volume or screen brightness key keeps adjusting.
+
 ## System
 
 | Key | Action |
 |-----|--------|
 | `SUPER + ESC` | Power menu, a panel of the bar |
+| `Power Key` | Power menu. The FAQ says when it is left alone |
 | `SUPER + SHIFT + L` | Lock screen |
 | `SUPER + X` | Exit Hyprland |
 | `CTRL + ESC` | Hide or show the bar |
@@ -96,3 +99,5 @@ Recording uses `wl-screenrec` where it can and `wf-recorder` otherwise, and NVID
 | `SUPER + SHIFT + M` | Toggle monitor mirroring |
 | `SUPER + CTRL + V` | Toggle virtual mirror |
 | `SUPER + /` | Show all keybindings, in a searchable panel of the bar |
+
+Closing the laptop lid is bound as well. With an external display on, it turns the laptop screen off, and opening the lid turns it back on.
