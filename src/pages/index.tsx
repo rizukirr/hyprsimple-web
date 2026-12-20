@@ -109,12 +109,12 @@ function Desktop() {
               poster={useBaseUrl('/img/desktop.webp')}
               width={1920}
               height={1080}
-              src="https://github.com/user-attachments/assets/4ea8e00c-2346-4a55-a725-0c8e77bfcc81"
+              src={useBaseUrl('/video/demo.mp4')}
             >
               <a href="https://github.com/rizukirr/hyprsimple#demo">Watch the demo on GitHub</a>
             </video>
           </div>
-          <figcaption>The hyprsimple theme on a real install: the power menu, the theme and wallpaper pickers, fastfetch with Hypri and a region screenshot.</figcaption>
+          <figcaption>hyprsimple 0.7.0: the app launcher, the system panel, fastfetch with Hypri, a plugin written by an AI agent with the hyprsimple skill, and the theme picker with three of the 41 themes.</figcaption>
         </figure>
       </div>
     </section>
