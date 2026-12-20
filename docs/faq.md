@@ -1,7 +1,7 @@
 ---
 id: faq
 title: "FAQ"
-sidebar_position: 11
+sidebar_position: 12
 ---
 
 Troubleshooting notes for hyprsimple. Found a problem not covered here? Please [open an issue](https://github.com/rizukirr/hyprsimple/issues).
