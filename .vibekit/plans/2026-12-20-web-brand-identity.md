@@ -29,12 +29,12 @@
 - Modify: `scripts/sync.mjs:145-214`
 - Modify: `docusaurus.config.ts:15-40`
 
-- [ ] Step 1: Copy all 7 SVG files from `/home/rizukirr/Projects/Designs/hyprsimple-brand-exports/` into `branding/logo/`, copy `/home/rizukirr/Projects/hyprsimple/.config/fastfetch/Hypri.png` to `branding/mascot/assets/hypri-dark.png`, and copy `/home/rizukirr/Projects/Designs/hyprsimple-brand-exports/Hypri-light.png` to `branding/mascot/assets/hypri-light.png`.
-- [ ] Step 2: Create `branding/IDENTITY.md` documenting the 64x64 tiled `H` logo geometry, dark palette from `colors.toml` (`#0B0F19`, `#1E2437`, `#5C6589`, `#D8D9F7`, `#F1F5FF`, `#38BDF8`, `#B49CF5`, `#7AA2F7`, `#F2C47E`, `#F27A9B`, `#8BD5A8`), light palette (`#F5F7FC`, `#FFFFFF`, `#DCE2F0`, `#0B0F19`, `#525C7A`, `#0284C7`, `#6D28D9`), typography pairing, and dark/light Hypri mascot polarity rules.
-- [ ] Step 3: Append `static/img/logo/` to `.gitignore` beside `static/img/mascot/`.
-- [ ] Step 4: Extend `scripts/sync.mjs` with `syncLogo()` that copies the 7 SVGs from `branding/logo/` plus `hypri-dark.png` and `hypri-light.png` from `branding/mascot/assets/` into `static/img/logo/`, writes a `prefers-color-scheme`-aware `static/img/logo/favicon.svg`, and renders `static/img/logo/icon-180.png` (180x180 `#0B0F19` rounded badge with the dark tiled `H` mark) via `sharp`.
-- [ ] Step 5: Update `docusaurus.config.ts` so `favicon` is `'img/logo/favicon.svg'` and `apple-touch-icon` href is `${baseUrl}img/logo/icon-180.png`.
-- [ ] Step 6: Run `HYPRSIMPLE_PATH=/home/rizukirr/Projects/hyprsimple npm run sync` and commit all Task 1 files with message `branding: add logo assets, identity spec, and sync pipeline`.
+- [x] Step 1: Copy all 7 SVG files from `/home/rizukirr/Projects/Designs/hyprsimple-brand-exports/` into `branding/logo/`, copy `/home/rizukirr/Projects/hyprsimple/.config/fastfetch/Hypri.png` to `branding/mascot/assets/hypri-dark.png`, and copy `/home/rizukirr/Projects/Designs/hyprsimple-brand-exports/Hypri-light.png` to `branding/mascot/assets/hypri-light.png`.
+- [x] Step 2: Create `branding/IDENTITY.md` documenting the 64x64 tiled `H` logo geometry, dark palette from `colors.toml` (`#0B0F19`, `#1E2437`, `#5C6589`, `#D8D9F7`, `#F1F5FF`, `#38BDF8`, `#B49CF5`, `#7AA2F7`, `#F2C47E`, `#F27A9B`, `#8BD5A8`), light palette (`#F5F7FC`, `#FFFFFF`, `#DCE2F0`, `#0B0F19`, `#525C7A`, `#0284C7`, `#6D28D9`), typography pairing, and dark/light Hypri mascot polarity rules.
+- [x] Step 3: Append `static/img/logo/` to `.gitignore` beside `static/img/mascot/`.
+- [x] Step 4: Extend `scripts/sync.mjs` with `syncLogo()` that copies the 7 SVGs from `branding/logo/` plus `hypri-dark.png` and `hypri-light.png` from `branding/mascot/assets/` into `static/img/logo/`, writes a `prefers-color-scheme`-aware `static/img/logo/favicon.svg`, and renders `static/img/logo/icon-180.png` (180x180 `#0B0F19` rounded badge with the dark tiled `H` mark) via `sharp`.
+- [x] Step 5: Update `docusaurus.config.ts` so `favicon` is `'img/logo/favicon.svg'` and `apple-touch-icon` href is `${baseUrl}img/logo/icon-180.png`.
+- [x] Step 6: Run `HYPRSIMPLE_PATH=/home/rizukirr/Projects/hyprsimple npm run sync` and commit all Task 1 files with message `branding: add logo assets, identity spec, and sync pipeline`.
 
 ### Task 2: Add theme-aware Logo component and mount in Navbar and Footer → verify: `HYPRSIMPLE_PATH=/home/rizukirr/Projects/hyprsimple npm run typecheck` exits 0
 
