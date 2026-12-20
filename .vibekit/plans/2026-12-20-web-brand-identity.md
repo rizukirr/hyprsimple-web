@@ -46,11 +46,11 @@
 - Modify: `src/theme/Footer/index.tsx:1-30`
 - Modify: `src/css/custom.css:140-150`
 
-- [ ] Step 1: Create `src/components/Logo.tsx` rendering the 64x64 tiled `H` SVG mark (`x=10 y=10 w=13 h=44 rx=4`, `x=27 y=27 w=10 h=10 rx=3`, `x=41 y=10 w=13 h=20 rx=4`, `x=41 y=34 w=13 h=20 rx=4`) with props `{ size?: number; tone?: 'theme' | 'dark' | 'light' | 'mono-dark' | 'mono-light'; className?: string }`. When `tone` is `'theme'` (default), fill panes with `var(--color-ink)`, `var(--color-accent)`, and `var(--color-syn-keyword)`.
-- [ ] Step 2: Create `src/theme/Navbar/Logo/index.tsx` rendering a Docusaurus `Link` to `useBaseUrl('/')` with `className="navbar__brand hs-brand"`, `<Logo size={24} className="hs-brand__mark" />`, and `<b className="navbar__title text--truncate">hyprsimple</b>`.
-- [ ] Step 3: Update `src/theme/Footer/index.tsx` to render `<Logo size={26} />` beside `hyprsimple` inside `.hs-footer__mark` and add `{ to: '/brand', label: 'Brand' }` to `LINKS`.
-- [ ] Step 4: Add `.hs-brand`, `.hs-brand__mark`, and `.hs-footer__mark` flex/gap styles in `src/css/custom.css`.
-- [ ] Step 5: Run `HYPRSIMPLE_PATH=/home/rizukirr/Projects/hyprsimple npm run typecheck` and commit Task 2 files with message `ui: render theme-aware hyprsimple logo in navbar and footer`.
+- [x] Step 1: Create `src/components/Logo.tsx` rendering the 64x64 tiled `H` SVG mark (`x=10 y=10 w=13 h=44 rx=4`, `x=27 y=27 w=10 h=10 rx=3`, `x=41 y=10 w=13 h=20 rx=4`, `x=41 y=34 w=13 h=20 rx=4`) with props `{ size?: number; tone?: 'theme' | 'dark' | 'light' | 'mono-dark' | 'mono-light'; className?: string }`. When `tone` is `'theme'` (default), fill panes with `var(--color-ink)`, `var(--color-accent)`, and `var(--color-syn-keyword)`.
+- [x] Step 2: Create `src/theme/Navbar/Logo/index.tsx` rendering a Docusaurus `Link` to `useBaseUrl('/')` with `className="navbar__brand hs-brand"`, `<Logo size={24} className="hs-brand__mark" />`, and `<b className="navbar__title text--truncate">hyprsimple</b>`.
+- [x] Step 3: Update `src/theme/Footer/index.tsx` to render `<Logo size={26} />` beside `hyprsimple` inside `.hs-footer__mark` and add `{ to: '/brand', label: 'Brand' }` to `LINKS`.
+- [x] Step 4: Add `.hs-brand`, `.hs-brand__mark`, and `.hs-footer__mark` flex/gap styles in `src/css/custom.css`.
+- [x] Step 5: Run `HYPRSIMPLE_PATH=/home/rizukirr/Projects/hyprsimple npm run typecheck` and commit Task 2 files with message `ui: render theme-aware hyprsimple logo in navbar and footer`.
 
 ### Task 3: Add `/brand` identity page and verify full build → verify: `HYPRSIMPLE_PATH=/home/rizukirr/Projects/hyprsimple npm run typecheck`, `HYPRSIMPLE_PATH=/home/rizukirr/Projects/hyprsimple npm run build`, and `HYPRSIMPLE_PATH=/home/rizukirr/Projects/hyprsimple npm run check` all exit 0 and `build/brand/index.html` exists
 
