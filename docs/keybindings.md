@@ -12,7 +12,7 @@ Press **`SUPER + /`** for an interactive viewer with fuzzy search.
 |-----|--------|
 | `SUPER + T` | Open terminal (Ghostty) |
 | `SUPER + B` | Open browser (Firefox) |
-| `SUPER + A` | App launcher, a sidebar of the bar |
+| `SUPER + A` | App launcher, a sidebar of the bar. The logo at the left end of the bar opens it too. |
 | `SUPER + F` | File manager (Nautilus) |
 | `SUPER + V` | Clipboard history, a panel of the bar |
 | `SUPER + M` | Color picker |

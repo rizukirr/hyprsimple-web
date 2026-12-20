@@ -27,6 +27,7 @@ Muslimtify is installed by default as an [external plugin](https://github.com/mu
 - An optional "Hyprsimple" entry on the login screen, so hyprsimple can sit beside another Hyprland setup on the same machine.
 - The Hyprland config is split into focused files.
 - GTK and Qt follow the theme, including light or dark mode.
+- The mascot in fastfetch switches between a light and a dark version with the theme. A logo of your own is left alone.
 - On a laptop, a low battery dims the screen and switches to power saver, and the charger puts both back. With two batteries, the combined charge counts.
 - Closing the lid with an external display on turns the laptop screen off, and opening it turns the screen back on.
 - The power key opens the power menu instead of shutting down at once.
@@ -36,7 +37,7 @@ Muslimtify is installed by default as an [external plugin](https://github.com/mu
 - Clipboard history in a panel of the bar, with search, pictures shown as pictures, and removal of one entry or all of them.
 - A nightlight toggle for a warm screen temperature.
 - Audio output switching with one key.
-- An app launcher in a sidebar that grows from the left edge. It searches names, keywords and initials, and lists the apps you start most first.
+- An app launcher in a sidebar that grows from the left edge. It searches names, keywords and initials, and lists the apps you start most first. Open it with `SUPER + A` or the logo at the left end of the bar.
 - A Quickshell bar with panels for the calendar, system usage, volume, microphone, network, bluetooth and power.
 - Prayer times on the bar through muslimtify, with every setting in its panel.
 - A firewall (UFW) configured out of the box.
