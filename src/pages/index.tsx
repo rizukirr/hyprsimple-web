@@ -114,7 +114,7 @@ function Desktop() {
               <a href="https://github.com/rizukirr/hyprsimple#demo">Watch the demo on GitHub</a>
             </video>
           </div>
-          <figcaption>hyprsimple 0.7.0: the app launcher, the system panel, fastfetch with Hypri, a plugin written by an AI agent with the hyprsimple skill, and the theme picker with three of the 41 themes.</figcaption>
+          <figcaption>hyprsimple 0.7.0: the app launcher, the system panel, fastfetch with Hypri, windows tiling as they open, a plugin written by an AI agent with the hyprsimple skill, and the theme picker with three of the 41 themes.</figcaption>
         </figure>
       </div>
     </section>
