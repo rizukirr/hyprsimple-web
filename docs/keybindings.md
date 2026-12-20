@@ -75,7 +75,7 @@ Recording uses `wl-screenrec` where it can and `wf-recorder` otherwise, and NVID
 | `Brightness Up / Down` | Adjust screen brightness |
 | `Kbd Brightness Up / Down` | Adjust keyboard backlight |
 
-These keys work on the lock screen too. Holding a volume or screen brightness key keeps adjusting.
+These keys work on the lock screen too. Holding a volume or screen brightness key keeps adjusting, and the screen stops at 1% so it never goes fully dark.
 
 ## System
 

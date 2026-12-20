@@ -63,6 +63,7 @@ Helper scripts live in [`.local/bin`](https://github.com/rizukirr/hyprsimple/tre
 | `toggle-cpu-mode.sh` | Switch CPU governor between performance and powersave |
 | `hw-intel-laptop.sh` | Exit 0 on an Intel laptop new enough for thermald (used as a condition) |
 | `toggle-idle.sh` | Toggle hypridle (lock on idle) on or off |
+| `hyprsimple-restart-idle.sh` | Restart hypridle when its settings changed after it started. An update runs it, and it leaves a stopped hypridle stopped |
 | `hypr-logout.sh` | Close all windows and stop the Hyprland session |
 
 ## Input and notifications

@@ -192,7 +192,7 @@ Shortcuts such as `SUPER + Q` need a first layout that types Latin letters. If y
 
 ## Everything is too big, or too small
 
-A new install lets Hyprland pick the scale of each monitor, 1, 1.5 or 2, from its size and resolution. A 14 or 15.6 inch 1080p laptop gets 1.5. To turn scaling off, set this in `~/.config/hypr/monitors.lua` in place of the line with `scale = "auto"`:
+A new install lets Hyprland pick the scale of each monitor, 1, 1.5 or 2, from its size and resolution. A laptop screen of 1200 lines or fewer, such as 1920x1080, stays at 1, because the installer adds a line for it to `monitors.lua`. 0.6.0 did not, so a 1080p laptop installed with it got 1.5. To turn scaling off, set this in `~/.config/hypr/monitors.lua` in place of the line with `scale = "auto"`:
 
 ```lua
 hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1 })
