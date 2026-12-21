@@ -30,7 +30,7 @@ Only `colors.toml` is required. Everything else has a sensible default.
 | `light.mode` | An empty file. Its presence puts GTK and Qt into light mode and uses Adwaita rather than Adwaita-dark. |
 | `icon-theme` | One line naming an icon theme, such as `Yaru-blue`. Applied with gsettings. `icons.theme` is read too, for themes that came from omarchy. |
 | `ghostty-theme` | One line naming a theme ghostty already ships, such as `Gruvbox Light`. With this file the terminal uses ghostty's own copy of the scheme and the generated palette is skipped. Run `ghostty +list-themes` to see the names. |
-| `lockscreen.*` | An image for hyprlock, shown blurred behind the clock, the password field and the hyprsimple logo, which take the theme's colours. Without it the wallpaper is used. |
+| `lockscreen.*` | An image for the lock screen, shown blurred behind the clock, the password field and the hyprsimple logo, which take the theme's colours. Without it the wallpaper is used. |
 
 ## colors.toml
 
@@ -70,7 +70,7 @@ The interface is a different matter, and hyprsimple computes it for you.
 
 Two kinds of colour are derived from the palette rather than taken from it.
 
-The widget surface, which panels, tooltips and the lock screen's password field are drawn on. `color0` is used where it reads against the text and is not far from the background. Otherwise the surface is the background lifted twelve percent towards the foreground, which keeps it the theme's own colour and works the same way on a light theme as on a dark one.
+The widget surface, which panels, tooltips and the lock screen's password field are drawn on. The lock screen is part of hyprsimple's Quickshell, so it takes the theme the way the bar does, and `hyprsimple-lock.sh --preview` shows it in a window without locking. `color0` is used where it reads against the text and is not far from the background. Otherwise the surface is the background lifted twelve percent towards the foreground, which keeps it the theme's own colour and works the same way on a light theme as on a dark one.
 
 The interface colours, which are the palette entries above nudged until they can actually be read on what they are drawn on. Success, warning, danger, info, secondary and the accent are checked against the widget surface. The calendar day and weekday are checked against the background. Muted text and borders are checked at a lower bar, because they are meant to be quiet rather than invisible.
 
