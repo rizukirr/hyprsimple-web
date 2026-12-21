@@ -1,6 +1,5 @@
 import React from 'react';
 import Link from '@docusaurus/Link';
-import Logo from '@site/src/components/Logo';
 
 const LINKS = [
   { to: '/docs/overview', label: 'Docs' },
@@ -18,8 +17,7 @@ export default function Footer(): React.ReactNode {
     <footer className="hs-footer">
       <div className="container">
         <p className="hs-footer__mark" aria-hidden="true">
-          <Logo size={26} />
-          <span>hyprsimple</span>
+          hyprsimple
         </p>
         <nav aria-label="Footer">
           <ul>
