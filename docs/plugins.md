@@ -260,7 +260,9 @@ Every entry point declares `required property var context`. Without it the entry
 
 A service is created once, when the bar starts, and lives as long as the bar does. Put anything here that should exist once however many monitors there are: a process that polls, a file watcher, state that every widget shows. It has no screen and no bar.
 
-A widget is created once per monitor, in that monitor's bar. Wrap it in `Capsule` to match the built-in bar items. A widget that sets `visible: false` takes no space, which suits something that has nothing to show yet.
+A widget is created once per monitor, in that monitor's bar. A widget that sets `visible: false` takes no space, which suits something that has nothing to show yet.
+
+Wrap the widget in `Capsule` and put a `StatusButton` in it, as the built-in bar items do. How the bar looks belongs to hyprsimple: a group's background, its corners, the gaps between groups. When that changes in an update, a widget built from `Capsule` and `StatusButton` changes with it, with no release of the plugin. Do not draw a background, border, padding or fixed height of your own around the widget. A widget that does keeps that look after the bar changes, and stands out next to the built-in items.
 
 A panel is created once per monitor, next to the widget. It can be any QML type that declares the `context` property, including a window of its own. The bar provides two. `PopupPanel` opens a card under the widget. `SidePanel` slides a drawer the full height of the screen in from the left or right edge. Both close on an outside click or Escape and take part in the rule that one panel is open at a time across all monitors.
 
