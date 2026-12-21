@@ -114,7 +114,7 @@ function Desktop() {
               <a href="https://github.com/rizukirr/hyprsimple#demo">Watch the demo on GitHub</a>
             </video>
           </div>
-          <figcaption>hyprsimple 0.7.0: the theme picker with two of the 41 themes, windows tiling as they open, Hypri in light and dark, the wallpaper picker, and a pomodoro plugin installed with one command.</figcaption>
+          <figcaption>hyprsimple: the app launcher, the panels on the bar, windows tiling as they open, two of the 41 themes, and the wallpaper picker.</figcaption>
         </figure>
       </div>
     </section>
