@@ -97,6 +97,7 @@ Helper scripts live in [`.local/bin`](https://github.com/rizukirr/hyprsimple/tre
 | `hyprsimple-session.sh` | Add a "Hyprsimple" entry to the login screen, or `remove` it. It starts the same config as the stock Hyprland entry |
 | `hyprsimple-uninstall.sh` | Remove hyprsimple from your account and restore your backups. Packages and system changes stay |
 | `hyprsimple-dev-add-migration.sh` | Create a new migration file (for contributors) |
+| `hyprsimple-pkg-drop.sh` | Remove packages hyprsimple no longer ships, for a migration to call. Skips one that is not installed, keeps one another package still needs, and removes the rest with `pacman -Rs`, so a config file you edited survives as a `.pacsave` |
 
 ## External plugins
 
