@@ -63,6 +63,7 @@ const EXPAND = {
   'SUPER + [1-9, 0]': [],
   'SUPER + SHIFT + [1-9, 0]': [],
   'SUPER + H / J / K / L': ['H', 'J', 'K', 'L'].map((k) => `SUPER + ${k}`),
+  'SUPER + ALT + H / J / K / L': ['H', 'J', 'K', 'L'].map((k) => `SUPER + ALT + ${k}`),
   'SUPER + SHIFT + Arrow': ['UP', 'DOWN', 'LEFT', 'RIGHT'].map((k) => `SUPER + SHIFT + ${k}`),
   'SUPER + CTRL + Arrow': ['UP', 'DOWN', 'LEFT', 'RIGHT'].map((k) => `SUPER + CTRL + ${k}`),
   'SUPER + LMB drag': ['SUPER + mouse:272'],
