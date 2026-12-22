@@ -91,11 +91,13 @@ Helper scripts live in [`.local/bin`](https://github.com/rizukirr/hyprsimple/tre
 | `hyprsimple-migrate.sh` | Run any migrations that have not run on this machine yet |
 | `hyprsimple-hook.sh` | Run your own scripts from `~/.config/hyprsimple/hooks` when hyprsimple sets a theme or wallpaper, or finishes an update |
 | `hyprsimple-refresh-config.sh` | Reset one `~/.config` file to the shipped default, with a backup and a diff |
+| `hyprsimple-default-apps.sh` | Make Firefox open links and PDFs, Nautilus open folders and swayimg open images, for each type `~/.config/mimeapps.list` does not already name. The installer and an update run it, and any app you picked stays |
 | `hyprsimple-restart-bar.sh` | Start or restart the bar. `--if-running` restarts a running bar and does nothing otherwise, `--toggle` hides or shows a running bar and starts a stopped one |
 | `hyprsimple-debug.sh` | Collect system diagnostics into one file to view, save, or upload |
 | `hyprsimple-session.sh` | Add a "Hyprsimple" entry to the login screen, or `remove` it. It starts the same config as the stock Hyprland entry |
 | `hyprsimple-uninstall.sh` | Remove hyprsimple from your account and restore your backups. Packages and system changes stay |
 | `hyprsimple-dev-add-migration.sh` | Create a new migration file (for contributors) |
+| `hyprsimple-pkg-drop.sh` | Remove packages hyprsimple no longer ships, for a migration to call. Skips one that is not installed, keeps one another package still needs, and removes the rest with `pacman -Rs`, so a config file you edited survives as a `.pacsave` |
 
 ## External plugins
 

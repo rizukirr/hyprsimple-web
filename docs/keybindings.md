@@ -23,7 +23,18 @@ Press **`SUPER + /`** for an interactive viewer with fuzzy search.
 |-----|--------|
 | `SUPER + Q` | Kill active window |
 | `SUPER + W` | Toggle floating |
+| `SUPER + ALT + W` | Pop the window out: floating, centred and pinned on every workspace. Again to put it back |
+| `SUPER + SHIFT + F` | Fullscreen |
+| `SUPER + ALT + F` | Maximize, keeping the bar and gaps |
 | `SUPER + H / J / K / L` | Move focus left / down / up / right |
+| `SUPER + ALT + H / J / K / L` | Swap the window with its neighbour left / down / up / right |
+| `SUPER + SHIFT + J` | Toggle the split between side by side and stacked |
+| `ALT + TAB` | Next window on the workspace, raised to the top |
+| `ALT + SHIFT + TAB` | Previous window on the workspace |
+| `SUPER + G` | Turn the window into a tabbed group, or the group back into windows |
+| `SUPER + ALT + G` | Move the window out of its group |
+| `SUPER + ALT + TAB` | Next window in the group |
+| `SUPER + ALT + SHIFT + TAB` | Previous window in the group |
 | `SUPER + SHIFT + Arrow` | Resize window |
 | `SUPER + LMB drag` | Move window |
 | `SUPER + RMB drag` | Resize window |
@@ -34,9 +45,15 @@ Press **`SUPER + /`** for an interactive viewer with fuzzy search.
 |-----|--------|
 | `SUPER + [1-9, 0]` | Switch to workspace 1-10 |
 | `SUPER + SHIFT + [1-9, 0]` | Move window to workspace 1-10 |
-| `SUPER + SHIFT + S` | Move window to scratchpad |
+| `SUPER + SHIFT + S` | Move window to the scratchpad, a hidden workspace |
+| `SUPER + CTRL + S` | Show or hide the scratchpad |
+| `SUPER + TAB` | Next workspace |
+| `SUPER + SHIFT + TAB` | Previous workspace |
+| `SUPER + CTRL + TAB` | Back to the workspace you were on last |
 | `SUPER + CTRL + Arrow` | Move the whole workspace to the monitor in that direction |
 | `SUPER + Scroll` | Cycle through workspaces |
+
+On a touchpad, swipe three fingers left or right to change workspace.
 
 ## Theming and wallpaper
 

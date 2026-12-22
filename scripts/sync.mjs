@@ -98,7 +98,7 @@ function tokensFor(c, light) {
 
 // ---------------------------------------------------------------- themes
 
-const pretty = (slug) => slug === 'hyprsimple' ? 'hyprsimple' : slug.split('-').map((w) => w[0].toUpperCase() + w.slice(1)).join(' ')
+const pretty = (slug) => slug.startsWith('hyprsimple') ? slug.replace('-', ' ') : slug.split('-').map((w) => w[0].toUpperCase() + w.slice(1)).join(' ')
   .replace('Rosepine', 'Rosé Pine').replace('Catppuccin Latte', 'Catppuccin Latte').replace('Github', 'GitHub');
 
 async function syncThemes() {

@@ -18,11 +18,12 @@ Muslimtify is installed by default as an [external plugin](https://github.com/mu
 
 ## Features
 
-- Switch between **41 themes** with one key, and every app follows at once: the bar with its menus and notifications, ghostty, hyprlock and btop. The default is hyprsimple, made from the colours of Hypri, the mascot, with three rainy night wallpapers of her. The well known colorschemes are here too, Dracula, Solarized, Catppuccin, Tokyo Night, Rosé Pine, Gruvbox, Nord, Everforest, Kanagawa, Ayu, Nightfox, Oxocarbon and more, in dark and light.
+- Switch between **42 themes** with one key, and every app follows at once: the bar with its menus and notifications, ghostty, hyprlock and btop. The default is hyprsimple, made from the colours of Hypri, the mascot, with four rainy night wallpapers of her, and its light side, hyprsimple light, with four snowy ones. The well known colorschemes are here too, Dracula, Solarized, Catppuccin, Tokyo Night, Rosé Pine, Gruvbox, Nord, Everforest, Kanagawa, Ayu, Nightfox, Oxocarbon and more, in dark and light.
 - Pick themes and wallpapers visually, from a carousel of previews in a panel of the bar, with each theme's colour swatches, filterable by typing.
 - Every theme has its own wallpapers, with a picker and a cycle switch.
 - The installer detects your hardware: NVIDIA, hybrid GPU power saving, Vulkan, Intel iGPU, WiFi and battery.
 - The keyboard layout comes from your system setting, the WiFi country from your timezone, and on a new install each monitor gets a scale that fits its size and resolution.
+- Links and PDFs open in Firefox, folders in Nautilus and images in swayimg, unless you already chose other apps for them.
 - The session is Wayland-native through uwsm, with no X11 dependencies.
 - An optional "Hyprsimple" entry on the login screen, so hyprsimple can sit beside another Hyprland setup on the same machine.
 - The Hyprland config is split into focused files.

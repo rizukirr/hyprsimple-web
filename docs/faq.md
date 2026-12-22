@@ -223,6 +223,19 @@ cat /proc/acpi/button/lid/*/state
 
 Changing the theme with the lid closed turns the laptop screen on for a moment.
 
+## A link or a file opens in the wrong app
+
+hyprsimple sets Firefox for links and PDFs, Nautilus for folders and swayimg for images, in `~/.config/mimeapps.list`, but only for a type that file did not already name. An app you picked before stays.
+
+To pick another app for a type, name its desktop file:
+
+```bash
+xdg-mime default brave-browser.desktop x-scheme-handler/http x-scheme-handler/https text/html
+xdg-mime query default image/png
+```
+
+The second line shows what opens a type now. Desktop files are in `/usr/share/applications` and `~/.local/share/applications`. To get hyprsimple's choice back for a type, delete its line from `~/.config/mimeapps.list` and run `hyprsimple-default-apps.sh`.
+
 ## An app asks for a keyring password
 
 Apps save their passwords in a keyring. hyprsimple installs `gnome-keyring` where nothing else does that job, and leaves KWallet or KeePassXC in place. The first app that saves a password may ask you to choose one for the keyring.
@@ -423,7 +436,7 @@ System changes stay because the state before them was never recorded. These are 
 - On NVIDIA machines, a `71-hyprsimple-nvidia-pm.rules` file sits in `/etc/udev/rules.d` or `/usr/lib/udev/rules.d`.
 - The WiFi country is the uncommented line in `/etc/conf.d/wireless-regdom`. Comment it out to unset it.
 
-The script also leaves `pipewire` and `hyprpolkitagent` enabled, older `*.backup.<number>` copies, scripts from older versions in `~/.local/bin`, `~/.cache` and theme settings in GTK and `gsettings`.
+The script also leaves `pipewire` and `hyprpolkitagent` enabled, older `*.backup.<number>` copies, scripts from older versions in `~/.local/bin`, `~/.cache`, theme settings in GTK and `gsettings`, and the default apps it set in `~/.config/mimeapps.list`.
 
 If your display manager logs in to the Hyprsimple entry automatically, change that setting before you log out.
 
