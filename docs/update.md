@@ -53,6 +53,14 @@ Some configs cannot be delivered automatically. `starship.toml` and `yazi/yazi.t
 
 When an update changes one of those and you have your own version, `hyprsimple-update` says so and prints the command to take the new one. It only mentions a file this update changed, so editing something on purpose does not nag you every time.
 
+## Knowing an update is out
+
+An update icon appears on the bar when your channel has something newer. On releases that is a new tag, and the tooltip names it. On a branch it is any new commit on that branch. Click the icon to run the update in a terminal.
+
+The bar checks a minute after you log in, then every six hours. A check that cannot reach GitHub, most often because the network is not up yet at login, is tried again after 2, 5 and 10 minutes and then every 30, until one gets through. The icon keeps whatever the last successful check found, and it goes away once an update has run.
+
+`hyprsimple-update --check` asks the same question from a terminal. It prints what is newer, or nothing when you are up to date, and changes nothing.
+
 ## Theme templates
 
 Writing a theme of your own is covered in [Theming](./theming), from `colors.toml` to the files each program reads.
