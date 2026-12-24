@@ -236,6 +236,8 @@ xdg-mime query default image/png
 
 The second line shows what opens a type now. Desktop files are in `/usr/share/applications` and `~/.local/share/applications`. To get hyprsimple's choice back for a type, delete its line from `~/.config/mimeapps.list` and run `hyprsimple-default-apps.sh`.
 
+`SUPER + B` and `SUPER + F` open the same apps as a clicked link and a folder, so changing the default changes those keys too. To bind a key to a different app, set `browser` or `fileManager` in `~/.config/hypr/vars.lua`.
+
 ## An app asks for a keyring password
 
 Apps save their passwords in a keyring. hyprsimple installs `gnome-keyring` where nothing else does that job, and leaves KWallet or KeePassXC in place. The first app that saves a password may ask you to choose one for the keyring.

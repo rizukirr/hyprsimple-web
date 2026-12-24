@@ -11,9 +11,9 @@ Press **`SUPER + /`** for an interactive viewer with fuzzy search.
 | Key | Action |
 |-----|--------|
 | `SUPER + T` | Open terminal (Ghostty) |
-| `SUPER + B` | Open browser (Firefox) |
+| `SUPER + B` | Open your default browser (Firefox unless you picked another) |
 | `SUPER + A` | App launcher, a sidebar of the bar. The logo at the left end of the bar opens it too. |
-| `SUPER + F` | File manager (Nautilus) |
+| `SUPER + F` | Open your default file manager (Nautilus unless you picked another) |
 | `SUPER + V` | Clipboard history, a panel of the bar |
 | `SUPER + M` | Color picker |
 
