@@ -78,8 +78,8 @@ Helper scripts live in [`.local/bin`](https://github.com/rizukirr/hyprsimple/tre
 
 | Script | Description |
 |--------|-------------|
-| `search.sh` | Fuzzy file finder (ripgrep + fzf) that opens the result in `$EDITOR`, or nvim when it is unset |
-| `search-by-keyword.sh` | Fuzzy content search (ripgrep + fzf) that opens the match in `$EDITOR`, or nvim when it is unset |
+| `search.sh` | Fuzzy file finder (ripgrep + fzf) that opens the result in nvim |
+| `search-by-keyword.sh` | Fuzzy content search (ripgrep + fzf) that opens the match in nvim |
 | `show-keybindings.sh` | Open the bar's keybindings panel, a searchable list of every Hyprland keybinding. `--list` prints them instead |
 
 ## hyprsimple management
