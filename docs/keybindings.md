@@ -104,7 +104,7 @@ These keys work on the lock screen too. Holding a volume or screen brightness ke
 | `SUPER + X` | Exit Hyprland |
 | `CTRL + ESC` | Hide or show the bar |
 | `SUPER + N` | Toggle nightlight |
-| `SUPER + D` | Dismiss notifications |
+| `SUPER + D` | Open the default apps panel: browser, file manager, terminal, image viewer and PDF viewer |
 | `SUPER + SHIFT + I` | Toggle idle lock |
 | `SUPER + S` | Open the volume panel, to set the volume and choose a speaker |
 | `SUPER + ALT + S` | Open the microphone panel |

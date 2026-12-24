@@ -227,7 +227,9 @@ Changing the theme with the lid closed turns the laptop screen on for a moment.
 
 hyprsimple sets Firefox for links and PDFs, Nautilus for folders and swayimg for images, in `~/.config/mimeapps.list`, but only for a type that file did not already name. An app you picked before stays.
 
-To pick another app for a type, name its desktop file:
+To pick another one, open the Default apps panel with `SUPER + D`, from the bottom of the System panel, or by searching for "Default apps" in the launcher. It lists, for the browser, file manager, terminal, image viewer and PDF viewer, every installed app that can open it, and a click sets it.
+
+For any other type, name its desktop file:
 
 ```bash
 xdg-mime default brave-browser.desktop x-scheme-handler/http x-scheme-handler/https text/html
@@ -240,7 +242,7 @@ The second line shows what opens a type now. Desktop files are in `/usr/share/ap
 
 ## Use another terminal
 
-`SUPER + T` and the update button on the bar run `xdg-terminal-exec`, which opens the first terminal named in `~/.config/xdg-terminals.list`. hyprsimple writes Ghostty there when the file does not exist. To switch, put the terminal's desktop file name on the first line:
+`SUPER + T` and the update button on the bar run `xdg-terminal-exec`, which opens the first terminal named in `~/.config/xdg-terminals.list`. hyprsimple writes Ghostty there when the file does not exist. To switch, pick one in the Default apps panel, or put its desktop file name on the first line:
 
 ```bash
 echo kitty.desktop > ~/.config/xdg-terminals.list

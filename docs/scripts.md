@@ -91,7 +91,7 @@ Helper scripts live in [`.local/bin`](https://github.com/rizukirr/hyprsimple/tre
 | `hyprsimple-migrate.sh` | Run any migrations that have not run on this machine yet |
 | `hyprsimple-hook.sh` | Run your own scripts from `~/.config/hyprsimple/hooks` when hyprsimple sets a theme or wallpaper, or finishes an update |
 | `hyprsimple-refresh-config.sh` | Reset one `~/.config` file to the shipped default, with a backup and a diff |
-| `hyprsimple-default-apps.sh` | Make Firefox open links and PDFs, Nautilus open folders and swayimg open images, for each type `~/.config/mimeapps.list` does not already name, and Ghostty the terminal when `~/.config/xdg-terminals.list` does not exist. The installer and an update run it, and any app you picked stays |
+| `hyprsimple-default-apps.sh` | Make Firefox open links and PDFs, Nautilus open folders and swayimg open images, for each type `~/.config/mimeapps.list` does not already name, and Ghostty the terminal when `~/.config/xdg-terminals.list` does not exist. The installer and an update run it, and any app you picked stays. `--list` prints the installed apps for each kind and `--set <kind> <app>` sets one, which is what the Default apps panel runs |
 | `hyprsimple-launch-default.sh` | Open the default app for a type, or the fallback command after it when none is installed. `SUPER + B` and `SUPER + F` run it |
 | `hyprsimple-restart-bar.sh` | Start or restart the bar. `--if-running` restarts a running bar and does nothing otherwise, `--toggle` hides or shows a running bar and starts a stopped one |
 | `hyprsimple-debug.sh` | Collect system diagnostics into one file to view, save, or upload |
