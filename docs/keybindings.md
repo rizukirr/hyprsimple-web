@@ -10,7 +10,7 @@ Press **`SUPER + /`** for an interactive viewer with fuzzy search.
 
 | Key | Action |
 |-----|--------|
-| `SUPER + T` | Open terminal (Ghostty) |
+| `SUPER + T` | Open your default terminal (Ghostty unless you picked another) |
 | `SUPER + B` | Open your default browser (Firefox unless you picked another) |
 | `SUPER + A` | App launcher, a sidebar of the bar. The logo at the left end of the bar opens it too. |
 | `SUPER + F` | Open your default file manager (Nautilus unless you picked another) |

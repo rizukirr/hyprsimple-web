@@ -236,7 +236,17 @@ xdg-mime query default image/png
 
 The second line shows what opens a type now. Desktop files are in `/usr/share/applications` and `~/.local/share/applications`. To get hyprsimple's choice back for a type, delete its line from `~/.config/mimeapps.list` and run `hyprsimple-default-apps.sh`.
 
-`SUPER + B` and `SUPER + F` open the same apps as a clicked link and a folder, so changing the default changes those keys too. To bind a key to a different app, set `browser` or `fileManager` in `~/.config/hypr/vars.lua`.
+`SUPER + B` and `SUPER + F` open the same apps as a clicked link and a folder, and a click on a screenshot notification opens the picture in the app set for `image/png`, so changing a default changes those too. To bind a key to a different app, set `browser` or `fileManager` in `~/.config/hypr/vars.lua`.
+
+## Use another terminal
+
+`SUPER + T` and the update button on the bar run `xdg-terminal-exec`, which opens the first terminal named in `~/.config/xdg-terminals.list`. hyprsimple writes Ghostty there when the file does not exist. To switch, put the terminal's desktop file name on the first line:
+
+```bash
+echo kitty.desktop > ~/.config/xdg-terminals.list
+```
+
+Setting `terminal` in `~/.config/hypr/vars.lua` changes `SUPER + T` alone. Themes only set the colours of Ghostty, so another terminal keeps its own.
 
 ## An app asks for a keyring password
 
@@ -438,7 +448,7 @@ System changes stay because the state before them was never recorded. These are 
 - On NVIDIA machines, a `71-hyprsimple-nvidia-pm.rules` file sits in `/etc/udev/rules.d` or `/usr/lib/udev/rules.d`.
 - The WiFi country is the uncommented line in `/etc/conf.d/wireless-regdom`. Comment it out to unset it.
 
-The script also leaves `pipewire` and `hyprpolkitagent` enabled, older `*.backup.<number>` copies, scripts from older versions in `~/.local/bin`, `~/.cache`, theme settings in GTK and `gsettings`, and the default apps it set in `~/.config/mimeapps.list`.
+The script also leaves `pipewire` and `hyprpolkitagent` enabled, older `*.backup.<number>` copies, scripts from older versions in `~/.local/bin`, `~/.cache`, theme settings in GTK and `gsettings`, and the default apps it set in `~/.config/mimeapps.list` and `~/.config/xdg-terminals.list`.
 
 If your display manager logs in to the Hyprsimple entry automatically, change that setting before you log out.
 

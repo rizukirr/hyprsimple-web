@@ -23,7 +23,7 @@ Muslimtify is installed by default as an [external plugin](https://github.com/mu
 - Every theme has its own wallpapers, with a picker and a cycle switch.
 - The installer detects your hardware: NVIDIA, hybrid GPU power saving, Vulkan, Intel iGPU, WiFi and battery.
 - The keyboard layout comes from your system setting, the WiFi country from your timezone, and on a new install each monitor gets a scale that fits its size and resolution.
-- Links and PDFs open in Firefox, folders in Nautilus and images in swayimg, unless you already chose other apps for them.
+- Links and PDFs open in Firefox, folders in Nautilus and images in swayimg, unless you already chose other apps for them. The browser, file manager and terminal keys open the same apps you chose.
 - The session is Wayland-native through uwsm, with no X11 dependencies.
 - An optional "Hyprsimple" entry on the login screen, so hyprsimple can sit beside another Hyprland setup on the same machine.
 - The Hyprland config is split into focused files.

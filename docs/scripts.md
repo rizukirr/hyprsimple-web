@@ -78,8 +78,8 @@ Helper scripts live in [`.local/bin`](https://github.com/rizukirr/hyprsimple/tre
 
 | Script | Description |
 |--------|-------------|
-| `search.sh` | Fuzzy file finder (ripgrep + fzf) that opens the result in nvim |
-| `search-by-keyword.sh` | Fuzzy content search (ripgrep + fzf) that opens the match in nvim |
+| `search.sh` | Fuzzy file finder (ripgrep + fzf) that opens the result in `$EDITOR`, or nvim when it is unset |
+| `search-by-keyword.sh` | Fuzzy content search (ripgrep + fzf) that opens the match in `$EDITOR`, or nvim when it is unset |
 | `show-keybindings.sh` | Open the bar's keybindings panel, a searchable list of every Hyprland keybinding. `--list` prints them instead |
 
 ## hyprsimple management
@@ -91,7 +91,7 @@ Helper scripts live in [`.local/bin`](https://github.com/rizukirr/hyprsimple/tre
 | `hyprsimple-migrate.sh` | Run any migrations that have not run on this machine yet |
 | `hyprsimple-hook.sh` | Run your own scripts from `~/.config/hyprsimple/hooks` when hyprsimple sets a theme or wallpaper, or finishes an update |
 | `hyprsimple-refresh-config.sh` | Reset one `~/.config` file to the shipped default, with a backup and a diff |
-| `hyprsimple-default-apps.sh` | Make Firefox open links and PDFs, Nautilus open folders and swayimg open images, for each type `~/.config/mimeapps.list` does not already name. The installer and an update run it, and any app you picked stays |
+| `hyprsimple-default-apps.sh` | Make Firefox open links and PDFs, Nautilus open folders and swayimg open images, for each type `~/.config/mimeapps.list` does not already name, and Ghostty the terminal when `~/.config/xdg-terminals.list` does not exist. The installer and an update run it, and any app you picked stays |
 | `hyprsimple-launch-default.sh` | Open the default app for a type, or the fallback command after it when none is installed. `SUPER + B` and `SUPER + F` run it |
 | `hyprsimple-restart-bar.sh` | Start or restart the bar. `--if-running` restarts a running bar and does nothing otherwise, `--toggle` hides or shows a running bar and starts a stopped one |
 | `hyprsimple-debug.sh` | Collect system diagnostics into one file to view, save, or upload |
