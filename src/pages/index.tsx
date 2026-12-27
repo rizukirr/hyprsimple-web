@@ -114,7 +114,7 @@ function Desktop() {
               <a href="https://github.com/rizukirr/hyprsimple#demo">Watch the demo on GitHub</a>
             </video>
           </div>
-          <figcaption>hyprsimple: the app launcher, the panels on the bar, windows tiling as they open, two of the 41 themes, and the wallpaper picker.</figcaption>
+          <figcaption>hyprsimple, one key at a time: the app launcher, clipboard history, screenshots, recording, the panels on the bar, night light, the list of keybindings, and all 42 themes.</figcaption>
         </figure>
       </div>
     </section>
